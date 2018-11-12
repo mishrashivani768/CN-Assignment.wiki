@@ -15,7 +15,7 @@ Road: Network link <br>
 Bandwidth: Total amount of stuff the cars can carry from one end to the other per second <br>
 Latency: Amount of time a given car takes to get from one end to the other<br>
 
-One of the problems road networks have to cope with is traffic congestion. If too many cars try to use the road at once, bad things happen. One of those bad things is cars running off the road and crashing. The Internet analogue of this is called **packet loss**. We want to hold it to a minimum - however, we do not want to eliminate it entirely.
+One of the problems road networks have to cope with is traffic congestion. If too many cars try to use the road at once, there can be chances of cars running off the road and crashing. The Internet analogue of this is called **packet loss**. We want to hold it to a minimum - however, we do not want to eliminate it entirely.
 
 There’s an easy way to attack a road congestion problem. That’s to interrupt the road with a parking lot.
 
@@ -27,7 +27,7 @@ He has to control the timing and rate by which vehicles exit the parking lot, so
 
 We only have one cop managing the lot in this case, so the other thing that has to be true is that the lot doesn’t exceed its maximum capacity. That is, cars leave often enough relative to the speed at which they come in that there’s always space in the lot for incoming cars.
 
-The Internet analogue of our parking lot is a **packet buffer**. People who build network hardware and software have been raised up to hate losing packets the same way highway engineers hate auto crashes. So they put lots of huge buffers everywhere on the network.
+The Internet analogue of our parking lot is a **packet buffer**. To prevent packet loss they put lots of huge buffers everywhere on the network.
 
 In network jargon, this optimizes for bandwidth. That is, it maximizes the amount of stuff you can bulk-ship through the network in constant time. The problem is that it does horrible things to latency. To see why let’s go back to our cars in the parking lot.
 
@@ -41,8 +41,8 @@ When this happens to the Internet, the parking lot - the buffer - adds latency t
 
 A constantly spaced string of vehicles coming in tends to turn into a series of clumps coming out, with the size of each clump controlled by the width of the exit from the parking lot. This is a problem because car clumps tend to cause car crashes.
 
-Performance becomes worse than if the buffer weren’t there at all. And - this is an important point - the larger (more bloated) the buffer is, the worse the problems are.
-
+Performance becomes worse if the buffer weren’t there at all. 
+And - this is the key point - the larger and more numerous the buffers on the network are, the worse these problems get. This is the bufferbloat problem in a nutshell.
 
 
 
